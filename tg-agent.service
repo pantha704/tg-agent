@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram-to-opencode AI agent daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/panther/.venv/bin/python3 -u /home/panther/.opencode/tg-agent.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/home/panther/.opencode/tg-agent.log
+StandardError=append:/home/panther/.opencode/tg-agent.log
+
+[Install]
+WantedBy=default.target
